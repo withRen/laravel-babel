@@ -366,13 +366,13 @@ La clé primaire est en gras, une clé étrangère commence par `#`.
 
 | Table | Colonnes | Sert à |
 |---|---|---|
-| `UTILISATEUR` | **id**, pseudo, email, mot_de_passe_hache, role, suspendu_le, derniere_connexion_le, cree_le | V19, M1, M9, M10, A1, A2, A3 |
-| `BIBLIOTHEQUE` | **id**, identifiant, nom, description, url_actuelle, est_locale, etat, echecs_consecutifs, dernier_contact_le, vue_annuaire_le, empreinte_cle, cle_changee_le | A8, A9, V15, V16, V21, M13, B6 |
+| `UTILISATEUR` | **id**, pseudo, email, mot_de_passe_hache, role, suspendu_le, derniere_connexion_le, import_tentative_le, cree_le | V19, M1, M9, M10, M12, A1, A2, A3 |
+| `BIBLIOTHEQUE` | **id**, identifiant, nom, description, url_actuelle, est_locale, etat, echecs_consecutifs, dernier_contact_le, vue_annuaire_le, empreinte_cle, cle_changee_le, en_ligne_annuaire | A8, A9, V15, V16, V21, M13, B6 |
 | `ADRESSE` | **id**, #bibliotheque_id, hexagone, mur, etagere, volume, page, empreinte, empreinte_livre, #texte_banni_id, cree_le | tout ce qui désigne une page ou un livre |
-| `MARQUE_PAGE` | **id**, #utilisateur_id, #adresse_id, titre, cree_le | M2, M3, M13 |
+| `MARQUE_PAGE` | **id**, #utilisateur_id, #adresse_id, titre, a_convertir, cree_le | M2, M3, M12, M13 |
 | `COLLECTION` | **id**, #utilisateur_id, nom, description, est_publique, masque_le, cree_le, maj_le | M4, M5, V13, B3 |
-| `COLLECTION_PAGE` | **#collection_id**, **position**, #adresse_id | M4 |
-| `ANNOTATION` | **id**, #utilisateur_id, #adresse_id, contenu, est_publique, masque_le, cree_le, maj_le | M6, V14 |
+| `COLLECTION_PAGE` | **#collection_id**, **position**, #adresse_id, a_convertir | M4, M12 |
+| `ANNOTATION` | **id**, #utilisateur_id, #adresse_id, contenu, est_publique, masque_le, a_convertir, cree_le, maj_le | M6, M12, V14 |
 | `VOTE` | **#utilisateur_id**, **#adresse_id**, valeur, cree_le | M7, V13, B4 |
 | `LIEN_COURT` | **id**, slug, #utilisateur_id, #collection_id, #adresse_id, passage, visites, expire_le, masque_le, cree_le | V11, V12, A11 |
 | `SIGNALEMENT` | **id**, #annotation_id, #collection_id, #lien_court_id, #auteur_id, motif, statut, #traite_par_id, traite_le, cree_le | V17, V18, A4 |
@@ -385,14 +385,14 @@ La clé primaire est en gras, une clé étrangère commence par `#`.
 
 Légende du schéma : souligné = clé primaire, italique = clé étrangère, nul = valeur facultative. Les cardinalités se lisent du côté de chaque table : « 0..n marque-pages pour 1 utilisateur ». Aucune page, aucun texte de page, aucune clé du moteur en base.
 
-- **UTILISATEUR** : id entier PK ; pseudo texte(50) unique ; email texte unique ; mot_de_passe_hache texte ; role `membre | admin` ; suspendu_le date nul ; derniere_connexion_le date nul ; cree_le date.
-- **BIBLIOTHEQUE** : id entier PK ; identifiant texte(40) unique, stable ; nom texte ; description texte nul ; url_actuelle texte, peut changer ; est_locale booléen, une seule ligne vraie ; etat `en_ligne | hors_ligne | inconnu` ; echecs_consecutifs entier ; dernier_contact_le date nul ; vue_annuaire_le date nul ; empreinte_cle texte nul ; cle_changee_le date nul.
+- **UTILISATEUR** : id entier PK ; pseudo texte(50) unique ; email texte unique ; mot_de_passe_hache texte ; role `membre | admin` ; suspendu_le date nul ; derniere_connexion_le date nul ; import_tentative_le date nul (dernière tentative d'import, M12) ; cree_le date.
+- **BIBLIOTHEQUE** : id entier PK ; identifiant texte(40) unique, stable ; nom texte ; description texte nul ; url_actuelle texte, peut changer ; est_locale booléen, une seule ligne vraie ; etat `en_ligne | hors_ligne | inconnu` ; echecs_consecutifs entier ; dernier_contact_le date nul ; vue_annuaire_le date nul ; empreinte_cle texte nul ; cle_changee_le date nul ; en_ligne_annuaire booléen nul (le pair s'est annoncé à l'annuaire il y a moins de 15 minutes ; nul = jamais renseigné).
 - **ADRESSE** : id entier PK ; bibliotheque_id FK ; hexagone texte (≤ 3 004 car.), base 36 ; mur entier 1 à 4 ; etagere entier 1 à 5 ; volume entier 1 à 32 ; page entier 1 à 410, nul = livre entier ; empreinte texte(64), SHA-256 de l'adresse ; empreinte_livre texte(64), SHA-256 de l'adresse du livre ; texte_banni_id FK nul ; cree_le date. Unique (bibliotheque_id, empreinte).
-- **MARQUE_PAGE** : id PK ; utilisateur_id FK ; adresse_id FK ; titre texte(120) nul ; cree_le date. Unique (utilisateur_id, adresse_id).
+- **MARQUE_PAGE** : id PK ; utilisateur_id FK ; adresse_id FK ; titre texte(120) nul ; a_convertir booléen, faux par défaut (adresse importée, à convertir) ; cree_le date. Unique (utilisateur_id, adresse_id).
 - **VOTE** : utilisateur_id PK, FK ; adresse_id PK, FK ; valeur entier +1 ou −1 ; cree_le date.
-- **ANNOTATION** : id PK ; utilisateur_id FK ; adresse_id FK ; contenu texte(2000) ; est_publique booléen, choix du membre ; masque_le date nul (modération) ; cree_le, maj_le date.
+- **ANNOTATION** : id PK ; utilisateur_id FK ; adresse_id FK ; contenu texte(2000) ; est_publique booléen, choix du membre ; masque_le date nul (modération) ; a_convertir booléen, faux par défaut ; cree_le, maj_le date.
 - **COLLECTION** : id PK ; utilisateur_id FK ; nom texte(120) ; description texte nul ; est_publique booléen, faux par défaut ; masque_le date nul (modération) ; cree_le, maj_le date.
-- **COLLECTION_PAGE** : collection_id PK, FK ; position entier PK ; adresse_id FK.
+- **COLLECTION_PAGE** : collection_id PK, FK ; position entier PK ; adresse_id FK ; a_convertir booléen, faux par défaut.
 - **LIEN_COURT** : id PK ; slug texte(8) unique ; utilisateur_id FK nul (visiteur) ; collection_id FK nul ; adresse_id FK nul ; passage texte(3200) nul (texte à surligner) ; visites entier ; expire_le date, nul si créé par un membre ; masque_le date nul (modération) ; cree_le date. Exactement une cible : adresse_id ou collection_id.
 - **SIGNALEMENT** : id PK ; annotation_id, collection_id, lien_court_id FK nul ; auteur_id FK nul (visiteur) ; motif texte ; statut `en_attente | traite | rejete` ; traite_par_id FK nul ; traite_le date nul ; cree_le date. Exactement une cible : annotation, collection ou lien court.
 - **TEXTE_BANNI** : id PK ; texte texte(3200), normalisé ; empreinte texte(64) unique, SHA-256 du texte ; motif texte nul ; origine_id FK (vers BIBLIOTHEQUE) ; statut `propose | applique | rejete` ; decide_le date nul ; cree_le date.
@@ -432,7 +432,7 @@ Légende du schéma : souligné = clé primaire, italique = clé étrangère, nu
 #### Vie du compte et réglages
 
 19. **Supprimer un compte efface ses données** (M10) : marque-pages, collections, annotations, votes, recherches et liens courts partent avec lui. Ses signalements restent, sans auteur.
-20. **L'export et l'import ne demandent pas de table** (M11, M12). L'export est un fichier : le profil sans le mot de passe, les marque-pages, collections, annotations, votes, recherches et liens courts, chaque adresse accompagnée de l'identifiant de sa bibliothèque. L'import ne recrée que les marque-pages, les collections et les annotations. Chaque adresse importée est ensuite convertie : la page est lue dans sa bibliothèque d'origine, puis retrouvée ici avec `chercher` en mode `page`. Tant que l'origine ne répond pas, l'adresse garde sa bibliothèque d'origine. Si la conversion fait apparaître deux marque-pages sur la même page, ils sont fusionnés.
+20. **L'export et l'import ne demandent pas de table** (M11, M12). L'export est un fichier : le profil sans le mot de passe, les marque-pages, collections, annotations, votes, recherches et liens courts, chaque adresse accompagnée de l'identifiant de sa bibliothèque. L'import ne recrée que les marque-pages, les collections et les annotations. Chaque adresse importée est ensuite convertie : la page est lue dans sa bibliothèque d'origine, puis retrouvée ici avec `chercher` en mode `page`. Tant que l'origine ne répond pas, l'adresse garde sa bibliothèque d'origine. Si la conversion fait apparaître deux marque-pages sur la même page, ils sont fusionnés. Pour savoir quelles adresses restent à convertir, une colonne `a_convertir` est ajoutée sur `MARQUE_PAGE`, `COLLECTION_PAGE` et `ANNOTATION` (une page d'une autre bibliothèque peut être voulue, M13, ou importée), et `UTILISATEUR.import_tentative_le` garde la date de la dernière tentative.
 21. **Les statistiques sont des compteurs par jour** (A11). Une ligne par page lue ferait des millions de lignes et des données personnelles pour rien.
 22. **Les réglages sont des paires clé/valeur** : inscriptions ouvertes ou fermées, quota de l'API publique. Le nom et la description sont sur la ligne locale de `BIBLIOTHEQUE`. La clé du moteur et le jeton réseau n'y figurent jamais : ils sont dans la configuration du serveur.
 
