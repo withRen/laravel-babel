@@ -58,8 +58,10 @@ Route::middleware('auth.optionnelle')->group(function (): void {
     Route::get('bibliotheques/{identifiant}/collections', [BibliothequeController::class, 'collections']);       // V13, V21
     Route::get('bibliotheques/{identifiant}/collections/{id}', [BibliothequeController::class, 'collection']);   // V13, V21
     Route::get('bibliotheques/{identifiant}/pages-populaires', [BibliothequeController::class, 'pagesPopulaires']); // V13, V21
-    Route::post('recherches-reseau', [RechercheReseauController::class, 'lancer']);           // V15
-    Route::get('recherches-reseau/{identifiant}', [RechercheReseauController::class, 'etat']); // V15
+    // La recherche réseau fait appeler chaque pair par notre serveur : le lancer est donc limité comme une
+    // publication (20/min), le relire comme une lecture (120/min). Sans limite, un visiteur ferait de nous un amplificateur.
+    Route::post('recherches-reseau', [RechercheReseauController::class, 'lancer'])->middleware('throttle:publication');           // V15
+    Route::get('recherches-reseau/{identifiant}', [RechercheReseauController::class, 'etat'])->middleware('throttle:lecture');    // V15
 });
 
 // Comptes (V19, M1) : sans jeton. Throttlées : ce sont les deux portes qu'un pirate martèlerait.

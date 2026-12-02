@@ -397,3 +397,27 @@ it('ne garde rien d\'un visiteur, ni d\'un jeton faux, ni d\'une recherche refus
 
     expect(Recherche::count())->toBe(0);
 });
+
+/* ---------------------------------------------------------------- limite de débit (A10) */
+
+it('limite le lancement de recherches réseau comme une publication : la 21e demande de la minute répond 429', function () {
+    Http::fake(['*' => Http::response([], 500)]);
+
+    foreach (range(1, 20) as $i) {
+        lancerRechercheReseau($this)->assertStatus(202);
+    }
+
+    $r = lancerRechercheReseau($this);
+
+    $r->assertStatus(429);
+    expect($r->json('erreurs.0.code'))->toBe('ERR_TOO_MANY_REQUESTS');
+    expect($r->headers->has('Retry-After'))->toBeTrue();
+});
+
+it("limite la relecture d'une recherche réseau comme une lecture : la 121e demande de la minute répond 429", function () {
+    foreach (range(1, 120) as $i) {
+        $this->getJson('/api/v1/app/recherches-reseau/'.RECHERCHE_ID)->assertStatus(404);
+    }
+
+    $this->getJson('/api/v1/app/recherches-reseau/'.RECHERCHE_ID)->assertStatus(429);
+});
