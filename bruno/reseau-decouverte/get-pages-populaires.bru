@@ -1,0 +1,24 @@
+meta {
+  name: Pages les plus populaires
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/pages-populaires
+  body: none
+  auth: none
+}
+
+params:query {
+  ~taille: 1
+}
+
+docs {
+  Les pages les plus populaires chez vous (B4), de la plus populaire à la moins
+  populaire. Le `score` est un total anonyme calculé à partir des votes et des
+  marque-pages ; chaque bibliothèque choisit sa formule, mais ne montre jamais qui
+  a voté ou gardé la page.
+  
+  Une page marquée par un de vos textes bannis appliqués n'apparaît pas.
+}

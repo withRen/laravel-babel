@@ -1,0 +1,30 @@
+meta {
+  name: Réordonner les pages d'une collection
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/api/v1/app/moi/collections/texte/pages
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "pages": [
+      {
+        "adresse": "texte"
+      }
+    ]
+  }
+}
+
+docs {
+  Remplace la liste des pages par celle envoyée, dans cet ordre (M4) : c'est ainsi
+  qu'on réordonne par glisser-déposer. Les positions sont renumérotées à partir de 1.
+}

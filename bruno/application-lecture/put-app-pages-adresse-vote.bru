@@ -1,0 +1,31 @@
+meta {
+  name: Voter pour ou contre une page
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/v1/app/pages/texte/vote
+  body: json
+  auth: bearer
+}
+
+params:query {
+  ~bibliotheque: texte
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "valeur": 1
+  }
+}
+
+docs {
+  Enregistre ou remplace le vote du membre sur cette page (M7) : `1` pour, `-1`
+  contre. Un seul vote par membre et par page (règle 10). Avec `bibliotheque`, le
+  vote porte sur une page d'une autre bibliothèque.
+}

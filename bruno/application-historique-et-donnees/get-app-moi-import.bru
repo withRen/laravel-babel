@@ -1,0 +1,19 @@
+meta {
+  name: Avancement de la conversion
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/import
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Combien d'adresses importées restent à convertir (M12). L'application web peut l'afficher jusqu'à zéro.
+}

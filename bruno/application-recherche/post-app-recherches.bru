@@ -1,0 +1,31 @@
+meta {
+  name: Chercher un texte dans la bibliothèque
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/recherches
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "texte": "texte",
+    "mode": "exact"
+  }
+}
+
+docs {
+  Même traitement que `POST /recherches` (F3 puis F2, V4, V5, V6). Pour un membre
+  connecté, la recherche est en plus enregistrée dans son historique (M8, portée
+  `locale`). Pour un visiteur, elle ne laisse qu'un compteur (règle 12).
+  
+  L'application web lit ensuite la page avec `GET /app/pages/{adresse}`, puis
+  surligne `texte_normalise` avec `localiser` (F4, V7).
+}

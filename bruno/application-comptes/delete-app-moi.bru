@@ -1,0 +1,30 @@
+meta {
+  name: Supprimer mon compte
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "mot_de_passe": "texte"
+  }
+}
+
+docs {
+  Supprime le compte et ses données (M10, règle 19 du livrable 3) : marque-pages,
+  collections, annotations, votes, recherches et liens courts. Ses signalements
+  restent, sans auteur. Toutes ses sessions sont fermées.
+  
+  Demande le mot de passe dans le corps de la requête, par sécurité. Avec Angular :
+  `http.delete(url, { body: { mot_de_passe } })`.
+}

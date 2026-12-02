@@ -1,0 +1,21 @@
+meta {
+  name: Exporter mes données
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/export
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Le fichier d'export du membre (M11), au format commun `babel-export/v1`. La
+  réponse porte `Content-Disposition: attachment` pour que le navigateur la
+  télécharge.
+}

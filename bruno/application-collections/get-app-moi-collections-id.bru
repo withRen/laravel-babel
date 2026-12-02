@@ -1,0 +1,21 @@
+meta {
+  name: Une de mes collections
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/collections/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Une collection du membre, avec toutes ses pages, y compris celles que le public
+  ne voit pas (`masquee`). `masquee` au niveau de la collection dit si un
+  administrateur l'a masquée (A4).
+}

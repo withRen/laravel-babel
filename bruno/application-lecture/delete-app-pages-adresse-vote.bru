@@ -1,0 +1,23 @@
+meta {
+  name: Retirer mon vote
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/pages/texte/vote
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~bibliotheque: texte
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Retire le vote du membre sur cette page (M7). Sans vote, la réponse est la même.
+}

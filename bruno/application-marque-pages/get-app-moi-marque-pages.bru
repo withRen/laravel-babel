@@ -1,0 +1,28 @@
+meta {
+  name: Mes marque-pages
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/marque-pages
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+  ~bibliotheque: texte
+  ~livre: texte
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les marque-pages du membre, du plus récent au plus ancien (M3). Filtres
+  facultatifs : une bibliothèque, ou un livre (tous les marque-pages d'un même
+  livre, grâce à `empreinte_livre`, règle 3).
+}

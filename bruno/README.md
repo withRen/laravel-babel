@@ -2,15 +2,21 @@
 
 La collection se génère à partir du contrat : `docs/openapi.yaml` fait foi.
 
-## Importer le contrat (une fois, puis à chaque nouvelle version du contrat)
+## Régénérer la collection (à chaque nouvelle version du contrat)
 
-1. Ouvrir Bruno, puis **Collections → Import collection → OpenAPI**.
-2. Choisir `docs/openapi.yaml`, puis un dossier d'enregistrement (par exemple ce dossier `bruno/`).
-3. Bruno crée toutes les requêtes d'un coup (55 : 8 de la porte réseau, 47 de la porte application), avec leurs exemples.
-4. Dans l'environnement **local**, `baseUrl` vaut `http://localhost:8000` : les requêtes visent `{{baseUrl}}/api/v1/…`.
+```bash
+python3 bruno/generer.py
+```
+
+Le script (PyYAML requis) lit `docs/openapi.yaml` et réécrit les 55 requêtes : un dossier par groupe du contrat
+(« Réseau - … » pour `/api/v1`, « Application - … » pour `/api/v1/app`), un fichier `.bru` par opération, avec son
+corps d'exemple et sa description. `bruno.json` et `environments/` ne sont pas touchés. Ouvrir ensuite le dossier
+`bruno/` dans Bruno (**Open Collection**), choisir l'environnement **local** : `baseUrl` vaut `http://localhost:8000`.
+
+L'import manuel (**Import collection → OpenAPI**) reste possible, mais il faut alors le refaire à la main.
 
 ## S'authentifier
 
 Le contrat utilise des jetons Sanctum, pas des cookies : il n'y a plus de requête « CSRF cookie ».
-Appeler `POST /app/auth/connexion`, copier le jeton de la réponse, puis le mettre dans l'onglet
-**Auth → Bearer Token** de la collection.
+Appeler `POST /app/auth/connexion`, copier le jeton de la réponse dans la variable `jetonMembre` de l'environnement
+**local** : les requêtes de membre l'envoient en Bearer. `jetonReseau` sert à `GET /textes-bannis` (jeton remis par la plateforme).

@@ -1,0 +1,19 @@
+meta {
+  name: Supprimer une annotation
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi/annotations/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Supprime une annotation du membre (M6). Ses signalements partent avec elle (règle 13).
+}

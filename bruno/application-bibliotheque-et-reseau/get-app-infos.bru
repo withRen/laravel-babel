@@ -1,0 +1,27 @@
+meta {
+  name: Configuration de la bibliothèque
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/infos
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Tout ce dont l'application web a besoin au démarrage : l'identité de la
+  bibliothèque (page « À propos », V20 ; nom et description, A8), l'état des
+  inscriptions (V19), les constantes de la bibliothèque (pour `voisine`, F6, et le
+  contrôle des saisies), les limites appliquées par le serveur et les paramètres
+  du temps réel.
+  
+  Les constantes sont les mêmes dans les 10 bibliothèques : elles viennent du moteur
+  (`Moteur::ALPHABET`, `Moteur::LONGUEUR_PAGE`…). `dernier_hexagone` est le nom du
+  dernier hexagone, qui ne contient que la page `w1-s1-v1:1`.
+}

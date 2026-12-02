@@ -1,0 +1,37 @@
+meta {
+  name: Signaler un contenu publié
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/signalements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "cible": {
+      "type": "annotation",
+      "id": "7"
+    },
+    "motif": "Propos insultants."
+  }
+}
+
+docs {
+  Signale une annotation publique, une collection publique ou un lien court de cette
+  bibliothèque (V17). Ouvert aux visiteurs. On ne signale jamais une page (livrable 1).
+  
+  - Un visiteur garde lui-même, dans son navigateur, la liste de ce qu'il a signalé
+    pour ne plus le voir (V18).
+  - Un membre qui signale deux fois le même contenu reçoit son signalement existant
+    (`200`), pas un doublon.
+  - Le contenu d'une autre bibliothèque relève de sa modération : il ne se signale
+    pas ici.
+}

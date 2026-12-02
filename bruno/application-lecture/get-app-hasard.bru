@@ -1,0 +1,21 @@
+meta {
+  name: Une page au hasard
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/hasard
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Tire une adresse de page au hasard dans la bibliothèque locale (F7, V9). Chaque
+  page a la même chance de sortir ; le tirage n'est pas reproductible.
+  L'application web ouvre ensuite la page avec `GET /app/pages/{adresse}`.
+}

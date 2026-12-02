@@ -1,0 +1,105 @@
+meta {
+  name: Importer un export
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/moi/import
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "format": "texte",
+    "exporte_le": "texte",
+    "bibliotheque": "texte",
+    "profil": {
+      "pseudo": "texte",
+      "email": "texte",
+      "cree_le": "texte"
+    },
+    "marque_pages": [
+      {
+        "bibliotheque": "texte",
+        "adresse": "texte",
+        "titre": "texte",
+        "cree_le": "texte"
+      }
+    ],
+    "collections": [
+      {
+        "nom": "texte",
+        "description": "texte",
+        "est_publique": true,
+        "pages": [
+          {
+            "position": 1,
+            "bibliotheque": "texte",
+            "adresse": "texte"
+          }
+        ],
+        "cree_le": "texte"
+      }
+    ],
+    "annotations": [
+      {
+        "bibliotheque": "texte",
+        "adresse": "texte",
+        "contenu": "texte",
+        "est_publique": true,
+        "cree_le": "texte",
+        "maj_le": "texte"
+      }
+    ],
+    "votes": [
+      {
+        "bibliotheque": "texte",
+        "adresse": "texte",
+        "valeur": 1,
+        "cree_le": "texte"
+      }
+    ],
+    "recherches": [
+      {
+        "texte": "texte",
+        "mode": "exact",
+        "portee": "locale",
+        "cree_le": "texte"
+      }
+    ],
+    "liens_courts": [
+      {
+        "slug": "texte",
+        "cible": {
+          "type": "texte",
+          "bibliotheque": "texte",
+          "adresse": "texte"
+        },
+        "passage": "texte",
+        "visites": 0,
+        "expire_le": "texte",
+        "cree_le": "texte"
+      }
+    ]
+  }
+}
+
+docs {
+  Importe le fichier d'export d'une autre bibliothèque (M12), envoyé tel quel en
+  JSON (10 Mo au plus). Le fichier est vérifié en entier contre le schéma
+  `ExportCompte` avant tout : un fichier hors contrat est refusé sans rien importer
+  (`422 ERR_INVALID_IMPORT`, une erreur par problème trouvé, `champ` au format
+  `marque_pages[3].adresse`).
+  
+  Le serveur recrée les marque-pages, les collections (privées) et les annotations
+  (privées). Le reste du fichier n'est pas repris. Chaque adresse qui désigne une
+  autre bibliothèque est ensuite **convertie en tâche de fond** : lue chez son
+  origine, retrouvée ici avec `chercher` en mode `page`. En attendant, elle garde sa
+  bibliothèque d'origine et `a_convertir` vaut `true`.
+}

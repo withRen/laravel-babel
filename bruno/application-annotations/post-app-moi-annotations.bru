@@ -1,0 +1,30 @@
+meta {
+  name: Annoter une page
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/moi/annotations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "adresse": "texte",
+    "contenu": "texte",
+    "est_publique": true
+  }
+}
+
+docs {
+  Annote une page, d'ici ou d'ailleurs (M6), en public ou en privé. 2 000 caractères
+  au plus (règle 9). Une annotation publique est vérifiée comme tout ce qui est
+  publié : si la page contient un texte banni appliqué, elle n'est pas montrée aux
+  autres.
+}

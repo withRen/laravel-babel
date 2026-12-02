@@ -1,0 +1,26 @@
+meta {
+  name: Mes recherches passées
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/recherches
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  L'historique des recherches du membre, de la plus récente à la plus ancienne (M8).
+  L'adresse trouvée n'est pas gardée (règle 12) : l'application web relance la
+  recherche, qui redonne la même adresse.
+}

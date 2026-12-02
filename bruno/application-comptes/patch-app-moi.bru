@@ -1,0 +1,26 @@
+meta {
+  name: Modifier mon profil
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/app/moi
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Change le pseudo, l'email ou le mot de passe (M9). Seuls les champs envoyés
+  changent. Changer l'email ou le mot de passe demande le mot de passe actuel
+  (`mot_de_passe_actuel`) : faux, il donne `401 ERR_INVALID_CREDENTIALS`. Un email
+  déjà pris donne `409 ERR_ALREADY_EXISTS`.
+}

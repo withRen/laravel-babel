@@ -1,0 +1,19 @@
+meta {
+  name: Effacer une recherche
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi/recherches/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Efface une recherche de l'historique du membre.
+}

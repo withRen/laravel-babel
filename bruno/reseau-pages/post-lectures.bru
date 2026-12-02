@@ -1,0 +1,32 @@
+meta {
+  name: Lire plusieurs pages en un appel
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/lectures
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "adresses": [
+      "0-w1-s1-v1:1",
+      "0-w1-s1-v33:1"
+    ]
+  }
+}
+
+docs {
+  Lit jusqu'à 50 pages en un seul appel (B1). Un pair s'en sert pour vérifier les
+  pages d'une collection ou de vos pages populaires contre ses propres textes
+  bannis avant de les montrer (V21), pour vérifier les 410 pages d'un livre visé
+  par un lien court, ou pour convertir les adresses d'un compte importé (M12).
+  Sans elle, ces vérifications épuiseraient votre quota page par page.
+  
+  La réponse garde l'ordre de la demande. Une adresse refusée n'empêche pas les
+  autres : elle reçoit sa liste d'erreurs à sa place, et le statut reste `200`.
+  L'appel compte pour une seule requête dans la limite de débit.
+}

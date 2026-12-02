@@ -1,0 +1,24 @@
+meta {
+  name: Lister les collections publiques
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/collections
+  body: none
+  auth: none
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+}
+
+docs {
+  Les collections publiques et non masquées de vos membres (B3), de la plus
+  récemment modifiée à la plus ancienne. Le détail, avec les pages, est sur
+  `GET /collections/{id}`.
+  
+  Une collection privée ou masquée n'apparaît pas. L'auteur n'est pas publié.
+}
