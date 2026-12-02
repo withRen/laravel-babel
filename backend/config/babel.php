@@ -21,17 +21,17 @@ return [
     // paquet but-mmi-beziers/babel-moteur, fusionné avec ce fichier. La générer : `php artisan babel:cle`.
 
     // Jeton d'accès au réseau Babel (branchement du 02/12).
-    'network_token' => env('BABEL_NETWORK_TOKEN'),
+    'network_token' => env('BABEL_JETON_RESEAU'),
 
     // Secret d'annonce remis par la plateforme : il prouve notre identifiant auprès de l'annuaire,
     // et ne sert jamais entre bibliothèques.
-    'announce_secret' => env('BABEL_ANNOUNCE_SECRET'),
+    'announce_secret' => env('BABEL_SECRET_ANNONCE'),
 
     // --- Plateforme du réseau (annuaire) ---
 
     // Adresse de base de l'annuaire. Vide tant que la plateforme ne l'a pas donnée : l'annonce est alors
     // refusée avec un message clair (elle n'invente aucune adresse).
-    'annuaire_url' => env('BABEL_ANNUAIRE_URL'),
+    'annuaire_url' => env('BABEL_ANNUAIRE'),
 
     // Délai (secondes) accordé à l'annuaire. Ce n'est pas le délai des pairs, qui est fixé par le contrat.
     'annuaire_delai' => 10,

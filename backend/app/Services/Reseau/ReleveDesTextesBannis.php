@@ -35,7 +35,7 @@ final class ReleveDesTextesBannis
     {
         $jeton = config('babel.network_token');
         if (blank($jeton)) {
-            Log::warning('Relevé des textes bannis impossible : BABEL_NETWORK_TOKEN est vide.');
+            Log::warning('Relevé des textes bannis impossible : BABEL_JETON_RESEAU est vide.');
 
             return 0; // sans jeton, la route du pair refuserait : on ne l'appelle pas pour rien
         }

@@ -26,7 +26,7 @@ class EtatReseauStats extends StatsOverviewWidget
             Stat::make('Annuaire', $annuaire ? 'Configuré' : 'Non configuré')
                 ->description($annuaire
                     ? 'Dernière liste reçue : '.($vue ? Carbon::parse($vue)->format('d/m/Y H:i') : 'jamais')
-                    : 'BABEL_ANNUAIRE_URL est vide : aucune annonce')
+                    : 'BABEL_ANNUAIRE est vide : aucune annonce')
                 ->color($annuaire ? 'success' : 'warning'),
             Stat::make('Pairs en ligne', (clone $pairs)->where('etat', EtatBibliotheque::EnLigne)->count().' / '.(clone $pairs)->count())
                 ->description((clone $pairs)->where('etat', EtatBibliotheque::HorsLigne)->count().' hors ligne')

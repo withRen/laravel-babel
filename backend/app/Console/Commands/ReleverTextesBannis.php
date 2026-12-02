@@ -18,7 +18,7 @@ final class ReleverTextesBannis extends Command
     public function handle(): int
     {
         if (blank(config('babel.network_token'))) {
-            $this->error('BABEL_NETWORK_TOKEN est vide : sans jeton réseau, les pairs refuseraient le relevé.');
+            $this->error('BABEL_JETON_RESEAU est vide : sans jeton réseau, les pairs refuseraient le relevé.');
 
             return self::FAILURE;
         }

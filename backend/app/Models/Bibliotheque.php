@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Une bibliothèque du réseau. La nôtre est la ligne `est_locale`. Jamais la clé : seulement son empreinte. */
 #[Fillable(['identifiant', 'nom', 'description', 'url_actuelle', 'est_locale', 'etat', 'echecs_consecutifs',
-    'dernier_contact_le', 'vue_annuaire_le', 'empreinte_cle', 'cle_changee_le'])]
+    'dernier_contact_le', 'vue_annuaire_le', 'empreinte_cle', 'cle_changee_le', 'en_ligne_annuaire'])]
 class Bibliotheque extends Model
 {
     /** @use HasFactory<BibliothequeFactory> */
@@ -28,6 +28,7 @@ class Bibliotheque extends Model
             'dernier_contact_le' => 'datetime',
             'vue_annuaire_le' => 'datetime',
             'cle_changee_le' => 'datetime',
+            'en_ligne_annuaire' => 'boolean',
         ];
     }
 

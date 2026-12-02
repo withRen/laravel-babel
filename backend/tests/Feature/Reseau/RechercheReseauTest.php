@@ -81,6 +81,17 @@ it('interroge les pairs en ligne et met tous les autres parmi les absents, sans 
     Http::assertSentCount(2);
 });
 
+it("n'interroge pas un pair que l'annuaire dit hors ligne, même si notre dernier contrôle le trouvait en ligne", function () {
+    pairEnLigne('voisine');
+    pairEnLigne('lointaine')->update(['en_ligne_annuaire' => false]);
+    Http::fake(['*' => fn (Request $q) => reponsePairTrouve(explode('.', parse_url($q->url(), PHP_URL_HOST))[0])($q)]);
+
+    $r = lancerRechercheReseau($this);
+
+    expect($r->json('interroges'))->toBe(['voisine'])->and($r->json('absents'))->toBe(['lointaine']);
+    Http::assertSentCount(1);
+});
+
 it('envoie aux pairs le texte DÉJÀ normalisé et le mode, sans jeton ni autre en-tête d\'identité', function () {
     pairEnLigne('voisine');
     Http::fake(['*' => reponsePairTrouve('voisine')]);

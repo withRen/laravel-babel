@@ -113,7 +113,7 @@ cd backend && php artisan make:filament-user
 
 Les secrets ne doivent **jamais** être commités, journalisés ni exposés côté front ou en base de données :
 - `BABEL_KEY` : clé privée du moteur (seule son empreinte SHA-256 est publique).
-- `BABEL_NETWORK_TOKEN` : jeton partagé pour la route des textes bannis entre bibliothèques.
-- `BABEL_ANNOUNCE_SECRET` : secret d'authentification auprès de l'annuaire réseau.
+- `BABEL_JETON_RESEAU` : jeton partagé pour la route des textes bannis entre bibliothèques.
+- `BABEL_SECRET_ANNONCE` : secret d'authentification auprès de l'annuaire réseau.
 
 Toutes ces variables sont définies uniquement dans `backend/.env` (ignoré par Git) et lues via `config('babel.*')`.
