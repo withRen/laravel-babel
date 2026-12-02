@@ -9,8 +9,25 @@ php artisan reverb:start  # WebSocket sur le port 8080
 ./vendor/bin/pest         # tests
 ```
 
-Les secrets (`BABEL_KEY`, `BABEL_NETWORK_TOKEN`, `BABEL_ANNOUNCE_SECRET`) se remplissent dans `.env`
+Les secrets (`BABEL_KEY`, `BABEL_JETON_RESEAU`, `BABEL_SECRET_ANNONCE`) se remplissent dans `.env`
 et se lisent uniquement via `config('babel.*')` (la clé du moteur : `config('babel.cle')`).
+
+## Rejoindre le réseau (annuaire et testeur)
+
+Dans `.env` (jamais dans git) :
+
+```
+APP_URL=https://xxxx.ngrok-free.app     # l'adresse publique, c'est elle qu'on annonce (sans /api/v1)
+BABEL_ANNUAIRE=https://web-mmi2.iutbeziers.fr/~damien.marill/babel
+BABEL_SECRET_ANNONCE=babel_…            # affiché une seule fois à la création de la bibliothèque
+BABEL_JETON_RESEAU=…                    # commun aux 10 bibliothèques
+BABEL_IDENTIFIANT=…                     # celui que l'annuaire t'a attribué (il doit sortir de GET /identite)
+```
+
+- `php artisan babel:annoncer` : s'annonce (POST /annonce) et enregistre les pairs ; `--lire` ne fait que relire la liste (GET /pairs).
+- `php artisan schedule:work` : annonce dès le premier passage, puis toutes les `annonce_suivante_s` secondes (5 min) ; en cas de 429 il attend le `Retry-After`. Avec ngrok gratuit l'URL change à chaque redémarrage : relancer `babel:annoncer` met l'annuaire à jour.
+- `php artisan queue:work` : traite les contrôles de pairs et la recherche réseau.
+- Le testeur crée un compte puis le supprime (`DELETE /app/moi`) et lit `GET /collections/{id}` : il faut au moins une collection publique (`php artisan db:seed` hors production).
 
 ## Back-office (`/admin`)
 

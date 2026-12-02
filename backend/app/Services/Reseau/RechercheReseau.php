@@ -47,8 +47,11 @@ final class RechercheReseau
         $adresse = $this->moteur->chercher($normalise, $mode);
 
         $pairs = Bibliotheque::query()->where('est_locale', false)->orderBy('identifiant')->get();
-        $interroges = $pairs->filter(fn (Bibliotheque $p) => $p->etat === EtatBibliotheque::EnLigne)->values();
-        $absents = $pairs->reject(fn (Bibliotheque $p) => $p->etat === EtatBibliotheque::EnLigne)->pluck('identifiant')->values()->all();
+        // V15 : on n'interroge que les pairs en ligne, c'est-à-dire que notre contrôle (A9) trouve en ligne ET que
+        // l'annuaire ne dit pas hors ligne (annoncé depuis plus de 15 minutes). Jamais renseigné (null) : on s'en tient au contrôle.
+        $enLigne = fn (Bibliotheque $p): bool => $p->etat === EtatBibliotheque::EnLigne && $p->en_ligne_annuaire !== false;
+        $interroges = $pairs->filter($enLigne)->values();
+        $absents = $pairs->reject($enLigne)->pluck('identifiant')->values()->all();
 
         $lancee = [
             'identifiant' => $identifiant,
