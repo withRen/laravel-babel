@@ -1,0 +1,26 @@
+meta {
+  name: Lire une page
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/pages/texte
+  body: none
+  auth: none
+}
+
+docs {
+  Renvoie le texte de la page à cette adresse (F1, B1) : exactement 3 200
+  caractères pris parmi les 29 symboles.
+  
+  La page est toujours lisible, même si elle contient un texte banni : on ne masque
+  jamais une page. Une adresse de livre (sans `:<page>`) est refusée
+  (`ERR_INVALID_ADDRESS_SYNTAX`, champ `page`).
+  
+  Toutes les erreurs de l'adresse sont renvoyées d'un coup, dans l'ordre hexagone,
+  mur, étagère, volume, page : c'est ce que fait déjà le moteur.
+  
+  L'application web n'utilise pas cette route mais `GET /app/pages/{adresse}`, qui
+  ajoute ce que les membres ont laissé sur la page.
+}

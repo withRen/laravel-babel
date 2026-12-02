@@ -1,0 +1,24 @@
+meta {
+  name: Mes votes
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/votes
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les votes du membre, du plus récent au plus ancien (M7).
+}

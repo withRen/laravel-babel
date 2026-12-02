@@ -1,0 +1,43 @@
+meta {
+  name: Lancer une recherche sur tout le réseau
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/recherches-reseau
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "identifiant": "3f2c8a1e-6b7d-4c1a-9e2f-0a1b2c3d4e5f",
+    "texte": "Où est passé l'été ?",
+    "mode": "exact"
+  }
+}
+
+docs {
+  Lance la recherche sur toutes les bibliothèques en ligne (V15), selon le
+  déroulé du livrable 4 :
+  
+  1. l'application web tire un `identifiant` (UUID v4) et s'abonne au canal
+     `recherche-reseau.{identifiant}` (voir « Temps réel ») ;
+  2. elle appelle cette route ;
+  3. le serveur normalise le texte, cherche chez lui, dépose une tâche par pair en
+     ligne et **répond tout de suite** (`202`) avec le résultat local et la liste
+     des pairs interrogés ;
+  4. chaque tâche appelle `POST /recherches` chez son pair (2 secondes au plus),
+     vérifie la réponse contre le contrat et publie un événement `resultat` ;
+  5. quand toutes les tâches sont finies, le serveur publie `terminee`.
+  
+  Un pair déjà hors ligne n'est pas interrogé : il figure dans `absents`. Pour un
+  membre, la recherche est enregistrée dans son historique (portée `reseau`).
+  L'état de la recherche reste lisible au moins 10 minutes sur
+  `GET /app/recherches-reseau/{identifiant}`.
+}

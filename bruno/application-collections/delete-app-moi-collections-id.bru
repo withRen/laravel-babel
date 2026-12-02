@@ -1,0 +1,19 @@
+meta {
+  name: Supprimer une collection
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi/collections/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Supprime la collection (M4). Les liens courts et les signalements qui la visent partent avec elle.
+}

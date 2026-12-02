@@ -1,0 +1,27 @@
+meta {
+  name: Collections publiques d'une bibliothèque
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/bibliotheques/texte/collections
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les collections publiques d'une bibliothèque du réseau (V21), ou de la vôtre avec
+  votre propre identifiant (V13). Pour une autre bibliothèque, votre serveur appelle
+  `GET /collections` chez elle et renvoie sa réponse, vérifiée contre le contrat.
+  Rien n'est enregistré.
+}

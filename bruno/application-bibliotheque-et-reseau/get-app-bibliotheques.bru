@@ -1,0 +1,26 @@
+meta {
+  name: Bibliothèques du réseau
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/bibliotheques
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les bibliothèques que votre serveur connaît, la vôtre comprise (`est_locale`),
+  avec leur état (A9, vue publique). L'application web s'en sert pour choisir une
+  bibliothèque où ouvrir une adresse (V16), parcourir le réseau (V21), afficher
+  le bilan d'une recherche réseau (V15) et nommer la bibliothèque d'un marque-page
+  (M13).
+  
+  Cette liste vient de l'annuaire et du contrôle régulier des pairs fait en tâche
+  de fond. Elle ne déclenche aucun appel réseau.
+}

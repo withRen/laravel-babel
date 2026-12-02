@@ -1,0 +1,19 @@
+meta {
+  name: Supprimer un de mes liens courts
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi/liens-courts/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Supprime un lien court du membre. Ses signalements partent avec lui (règle 13).
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Garder une page en marque-page
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/moi/marque-pages
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "adresse": "texte"
+  }
+}
+
+docs {
+  Garde une page, d'ici ou d'une autre bibliothèque (M2, M13), avec un titre
+  facultatif. Une page ne se garde qu'une fois par membre (règle 7) : la deuxième
+  fois donne `409 ERR_ALREADY_EXISTS`. Seule une adresse de page est acceptée.
+}

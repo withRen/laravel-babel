@@ -1,0 +1,21 @@
+meta {
+  name: Lire une collection publique
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/collections/texte
+  body: none
+  auth: none
+}
+
+docs {
+  Une collection publique, avec ses pages dans l'ordre (B3). Chaque page porte
+  l'identifiant de sa bibliothèque : le plus souvent la vôtre, parfois une autre
+  (M13). L'appelant lit chaque page chez la bibliothèque indiquée (B1).
+  
+  Une page marquée par un de vos textes bannis appliqués n'est pas montrée : elle
+  est retirée de la liste, les autres gardent leur position. Une collection privée,
+  masquée ou inexistante reçoit la même réponse `404`, pour ne rien laisser deviner.
+}

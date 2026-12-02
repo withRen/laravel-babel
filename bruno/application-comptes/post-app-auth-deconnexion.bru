@@ -1,0 +1,19 @@
+meta {
+  name: Se déconnecter
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/auth/deconnexion
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Révoque le jeton de session utilisé pour cet appel (M1).
+}

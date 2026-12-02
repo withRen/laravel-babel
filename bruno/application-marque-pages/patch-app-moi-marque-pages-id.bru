@@ -1,0 +1,25 @@
+meta {
+  name: Renommer un marque-page
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/app/moi/marque-pages/texte
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "titre": "texte"
+  }
+}
+
+docs {
+  Change le titre d'un marque-page (`null` le retire).
+}

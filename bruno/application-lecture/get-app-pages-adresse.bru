@@ -1,0 +1,40 @@
+meta {
+  name: Lire une page, avec ce que les membres y ont laissé
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/pages/texte
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~bibliotheque: texte
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Renvoie le texte de la page (V1) et, en une seule réponse, tout ce que
+  l'application web affiche autour :
+  
+  - les annotations visibles (V14) : les annotations publiques et non masquées, et
+    celles du membre connecté, privées comprises ;
+  - le score de la page et le vote du membre connecté (M7) ;
+  - son marque-page sur cette page, s'il en a un (M3) ;
+  - l'adresse du livre, pour un lien court vers le livre entier (V11).
+  
+  Avec `bibliotheque`, la page est lue **chez cette bibliothèque** par votre serveur
+  (`GET /pages/{adresse}` chez elle) : ouvrir la même adresse ailleurs (V16), ouvrir
+  un résultat de recherche réseau (V15), un marque-page vers une autre bibliothèque
+  (M13) ou une adresse importée pas encore convertie (M12). Les annotations, votes
+  et marque-pages restent ceux de **vos** membres sur cette page d'ailleurs.
+  
+  L'adresse est contrôlée avant tout appel réseau (`valider`, F5) : les bornes sont
+  les mêmes dans toutes les bibliothèques. Une annotation publique sur une page qui
+  contient un texte banni appliqué n'est pas montrée aux autres (règle 18).
+}

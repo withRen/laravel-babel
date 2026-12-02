@@ -1,0 +1,25 @@
+meta {
+  name: Ouvrir un lien court
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/liens-courts/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Résout un lien court (V12) et compte une visite. Pour un livre entier,
+  `adresse_a_ouvrir` donne sa page 1. Pour une collection, la collection est
+  renvoyée entière, pages filtrées comme sur `GET /collections/{id}`.
+  
+  Un lien inconnu, masqué, ou dont la cible est masquée (collection masquée ou
+  devenue privée, page qui contient un texte banni appliqué) répond `404`. Un lien
+  expiré répond `410 ERR_SHORT_LINK_EXPIRED`.
+}

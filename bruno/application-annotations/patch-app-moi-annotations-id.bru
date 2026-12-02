@@ -1,0 +1,23 @@
+meta {
+  name: Modifier une annotation
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/app/moi/annotations/texte
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Change le contenu ou la visibilité d'une annotation du membre (M6). Seuls les champs envoyés changent.
+}

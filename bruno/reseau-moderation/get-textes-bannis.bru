@@ -1,0 +1,34 @@
+meta {
+  name: Relever les textes bannis (jeton réseau)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/textes-bannis
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonReseau}}
+}
+
+docs {
+  Les textes que **vous** avez bannis vous-même et qui sont appliqués (A6, B5).
+  Les pairs les relèvent régulièrement, les cherchent chez eux et décident de les
+  appliquer ou non (A7).
+  
+  **Cette route exige le jeton réseau**, dans l'en-tête
+  `Authorization: Bearer <jeton réseau>`. Sans lui, la liste n'est pas lisible :
+  c'est la seule route de la porte réseau qui n'est pas ouverte aux visiteurs.
+  Aucune route de la porte application ne la redonne.
+  
+  - Ne figurent que les textes d'origine locale au statut `applique`. Un texte relevé
+    chez un pair n'est jamais republié, même appliqué chez vous. Un bannissement
+    levé (`rejete`) disparaît de la liste.
+  - Le jeton se compare en temps constant (`hash_equals`), ne s'écrit dans aucun
+    journal et ne va pas en base : il est dans la configuration du serveur.
+  - Jeton absent, mal formé ou faux : même réponse `401`, sans dire lequel.
+  - La réponse porte `Cache-Control: no-store`.
+}

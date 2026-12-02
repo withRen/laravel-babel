@@ -1,0 +1,28 @@
+meta {
+  name: Ranger une page dans une collection
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/moi/collections/texte/pages
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "adresse": "texte"
+  }
+}
+
+docs {
+  Ajoute une page, d'ici ou d'ailleurs (M4, M13). Sans `position`, elle va à la fin ;
+  avec, elle s'insère à cette position et décale les suivantes. Une même page peut
+  revenir plusieurs fois (règle 8). Dans une collection publique, la page est
+  vérifiée contre les textes bannis appliqués.
+}

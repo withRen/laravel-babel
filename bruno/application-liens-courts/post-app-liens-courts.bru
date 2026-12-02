@@ -1,0 +1,46 @@
+meta {
+  name: Créer un lien court
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/liens-courts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "cible": {
+      "type": "adresse",
+      "bibliotheque": "exemple",
+      "adresse": "0-w1-s1-v1:1"
+    },
+    "passage": "olonj",
+    "expire_le": null
+  }
+}
+
+docs {
+  Crée un lien court vers une page, un livre entier ou une collection, avec au
+  besoin un passage à surligner (V11). Ouvert aux visiteurs.
+  
+  - La cible est une adresse de page ou de livre (avec sa bibliothèque), ou une
+    collection publique de cette bibliothèque (ou une collection du membre).
+  - `passage` ne va qu'avec une page. C'est le texte d'une recherche ou un extrait
+    de la page repris tel quel, espaces comprises. Le serveur vérifie qu'il figure
+    dans la page (`localiser`), sinon `ERR_INVALID_PARAMETER` sur `passage`.
+  - Sans compte, le lien expire obligatoirement : `expire_le` absent vaut la durée
+    maximale (`GET /app/infos`, `limites.duree_lien_visiteur_jours`), au-delà il est
+    refusé. Un membre peut créer un lien sans expiration (`expire_le` absent ou `null`).
+  - Comme tout ce qui est publié, la page visée est vérifiée contre les textes
+    bannis appliqués (livrable 3). Si elle en contient un, le lien est créé mais ne
+    s'ouvrira pas pour les autres.
+  
+  L'application web construit l'URL à partager (`https://…/l/{slug}`) et le QR code.
+}

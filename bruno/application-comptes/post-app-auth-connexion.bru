@@ -1,0 +1,24 @@
+meta {
+  name: Se connecter
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/auth/connexion
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "texte",
+    "mot_de_passe": "texte"
+  }
+}
+
+docs {
+  Ouvre une session avec l'email et le mot de passe (M1). Email inconnu ou mot de
+  passe faux : même réponse `401 ERR_INVALID_CREDENTIALS`, sans dire lequel.
+  Compte suspendu (A2) : `403 ERR_ACCOUNT_SUSPENDED`.
+}

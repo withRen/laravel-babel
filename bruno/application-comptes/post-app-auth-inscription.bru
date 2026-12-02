@@ -1,0 +1,27 @@
+meta {
+  name: Créer un compte
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/auth/inscription
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pseudo": "texte",
+    "email": "texte",
+    "mot_de_passe": "texte"
+  }
+}
+
+docs {
+  Crée un compte de membre (V19) et ouvre une session : la réponse contient le jeton
+  à envoyer ensuite dans `Authorization: Bearer …`. L'email sert d'identifiant de
+  connexion et doit être unique.
+  
+  Inscriptions fermées par l'administrateur (A8) : `403 ERR_REGISTRATION_CLOSED`.
+}

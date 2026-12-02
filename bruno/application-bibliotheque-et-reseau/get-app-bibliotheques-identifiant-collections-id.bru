@@ -1,0 +1,22 @@
+meta {
+  name: Une collection publique d'une bibliothèque
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/bibliotheques/texte/collections/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Une collection publique, avec ses pages (V13, V21). Pour une autre bibliothèque,
+  votre serveur lit la collection chez elle, lit ses pages (`POST /lectures` chez
+  chaque bibliothèque désignée) et **retire celles qui contiennent un de vos textes
+  bannis appliqués**, avant de répondre (livrable 3). Rien n'est enregistré.
+}

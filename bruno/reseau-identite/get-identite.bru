@@ -1,0 +1,22 @@
+meta {
+  name: Identité de la bibliothèque
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/identite
+  body: none
+  auth: none
+}
+
+docs {
+  Renvoie l'identifiant, le nom, la description et l'empreinte de la clé (B6).
+  
+  La plateforme lit cette route pour vérifier qu'une bibliothèque est présente.
+  Les pairs la lisent régulièrement et gardent l'empreinte : si elle change, les
+  adresses enregistrées vers cette bibliothèque ne désignent plus les mêmes textes,
+  et l'état du réseau le signale (A9).
+  
+  L'empreinte est celle que donne `$moteur->empreinte()`, telle quelle.
+}

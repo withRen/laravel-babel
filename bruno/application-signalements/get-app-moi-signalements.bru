@@ -1,0 +1,26 @@
+meta {
+  name: Mes signalements
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/signalements
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les signalements du membre (V18) : l'application web retire ces contenus de ce
+  qu'elle lui montre, quelle que soit la décision de l'administrateur. La liste se
+  déduit de `SIGNALEMENT` (règle 15).
+}

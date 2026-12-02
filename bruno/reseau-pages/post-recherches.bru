@@ -1,0 +1,36 @@
+meta {
+  name: Chercher un texte
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/recherches
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "texte": "Où est passé l'été ?",
+    "mode": "exact"
+  }
+}
+
+docs {
+  Renvoie l'adresse d'une page qui contient le texte (F2, B2). C'est la route que
+  les pairs appellent pendant une recherche sur tout le réseau (V15).
+  
+  Le serveur **normalise** le texte (F3) avant d'appeler le moteur, puis renvoie le
+  texte normalisé avec l'adresse : l'appelant montre ainsi ce qui a réellement été
+  cherché (V6). La position du texte dans la page n'est pas renvoyée : l'appelant la
+  calcule lui-même (F4).
+  
+  Même texte et même mode donnent toujours la même adresse dans une bibliothèque,
+  y compris en mode `bruit`. Rien n'est enregistré.
+  
+  Les contrôles se font dans cet ordre et s'arrêtent à la première erreur : mode,
+  puis texte vide, puis longueur. Un champ `mode` absent donne `ERR_UNKNOWN_MODE`,
+  un champ `texte` absent ou `null` donne `ERR_EMPTY_QUERY`. `ERR_INVALID_ALPHABET`
+  ne doit jamais sortir : le texte est normalisé avant le moteur.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Mon profil
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Le membre connecté (M1). L'application web l'appelle au démarrage pour savoir si
+  le jeton qu'elle garde est encore valide. `role` vaut `admin` pour un
+  administrateur : l'application web peut alors proposer un lien vers le back-office.
+}

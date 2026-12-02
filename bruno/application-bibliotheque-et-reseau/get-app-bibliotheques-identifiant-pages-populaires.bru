@@ -1,0 +1,25 @@
+meta {
+  name: Pages populaires d'une bibliothèque
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/bibliotheques/texte/pages-populaires
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~taille: 1
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les pages populaires d'une bibliothèque du réseau (V21), ou de la vôtre (V13).
+  Pour une autre bibliothèque, votre serveur les relève chez elle et retire celles
+  qui contiennent un de vos textes bannis appliqués. Rien n'est enregistré.
+}

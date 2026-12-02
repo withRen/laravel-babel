@@ -1,0 +1,25 @@
+meta {
+  name: Créer une collection
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app/moi/collections
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {
+    "nom": "texte"
+  }
+}
+
+docs {
+  Crée une collection vide (M4), privée par défaut (M5).
+}

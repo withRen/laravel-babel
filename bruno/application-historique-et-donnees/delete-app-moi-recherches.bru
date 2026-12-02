@@ -1,0 +1,19 @@
+meta {
+  name: Vider mon historique
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi/recherches
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Efface tout l'historique de recherche du membre.
+}

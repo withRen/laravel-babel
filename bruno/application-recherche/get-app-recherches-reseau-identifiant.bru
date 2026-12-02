@@ -1,0 +1,22 @@
+meta {
+  name: État d'une recherche réseau
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/recherches-reseau/texte
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  L'état d'une recherche réseau et les résultats déjà arrivés. L'application web
+  s'en sert pour rattraper un résultat manqué, après un rechargement, ou à la place
+  du temps réel en interrogeant régulièrement. Le serveur garde cet état en cache
+  (pas en base) au moins 10 minutes.
+}

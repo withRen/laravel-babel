@@ -1,0 +1,24 @@
+meta {
+  name: Renommer ou publier une collection
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/app/moi/collections/texte
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Change le nom, la description, ou rend la collection publique ou privée (M4, M5).
+  Seuls les champs envoyés changent.
+}

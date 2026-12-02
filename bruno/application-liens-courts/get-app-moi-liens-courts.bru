@@ -1,0 +1,24 @@
+meta {
+  name: Mes liens courts
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/app/moi/liens-courts
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lot: 1
+  ~taille: 1
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Les liens courts créés par le membre connecté, du plus récent au plus ancien, avec leur nombre de visites.
+}

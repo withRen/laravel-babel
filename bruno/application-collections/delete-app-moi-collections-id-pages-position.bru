@@ -1,0 +1,19 @@
+meta {
+  name: Retirer une page d'une collection
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/app/moi/collections/texte/pages/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonMembre}}
+}
+
+docs {
+  Retire la page à cette position ; les suivantes remontent d'un rang.
+}
