@@ -14,6 +14,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Str;
 
 /*
  * La recherche sur tout le réseau (V15) : POST /app/recherches-reseau et GET /app/recherches-reseau/{identifiant}.
@@ -396,4 +397,29 @@ it('ne garde rien d\'un visiteur, ni d\'un jeton faux, ni d\'une recherche refus
     lancerRechercheReseau($this, ['identifiant' => '3f2c8a1e-6b7d-4c1a-9e2f-0a1b2c3d4e63', 'mode' => 'page', 'texte' => str_repeat('a', 3200)], ['Authorization' => 'Bearer '.$jeton])->assertStatus(202);
 
     expect(Recherche::count())->toBe(0);
+});
+
+/* ---------------------------------------------------------------- limite de débit (A10) */
+
+it('limite le lancement de recherches réseau comme une publication : la 21e demande de la minute répond 429', function () {
+    Http::fake(['*' => Http::response([], 500)]);
+
+    // Un identifiant neuf à chaque appel : réutiliser le même répondrait 409.
+    foreach (range(1, 20) as $i) {
+        lancerRechercheReseau($this, ['identifiant' => (string) Str::uuid()])->assertStatus(202);
+    }
+
+    $r = lancerRechercheReseau($this, ['identifiant' => (string) Str::uuid()]);
+
+    $r->assertStatus(429);
+    expect($r->json('erreurs.0.code'))->toBe('ERR_TOO_MANY_REQUESTS');
+    expect($r->headers->has('Retry-After'))->toBeTrue();
+});
+
+it("limite la relecture d'une recherche réseau comme une lecture : la 121e demande de la minute répond 429", function () {
+    foreach (range(1, 120) as $i) {
+        $this->getJson('/api/v1/app/recherches-reseau/'.RECHERCHE_ID)->assertStatus(404);
+    }
+
+    $this->getJson('/api/v1/app/recherches-reseau/'.RECHERCHE_ID)->assertStatus(429);
 });
