@@ -8,10 +8,12 @@ use App\Filament\Resources\Reseau\Pages\ListBibliotheques;
 use App\Filament\Resources\Signalements\Pages\ListSignalements;
 use App\Filament\Resources\TextesBannis\Pages\ListTextesBannis;
 use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Filament\Widgets\PagesPartageesTable;
 use App\Models\ActiviteJour;
 use App\Models\Adresse;
 use App\Models\Annotation;
 use App\Models\Bibliotheque;
+use App\Models\LienCourt;
 use App\Models\Reglage;
 use App\Models\Signalement;
 use App\Models\TexteBanni;
@@ -329,4 +331,26 @@ it('compte les activités du jour de façon atomique (A11)', function () {
     $ligne = ActiviteJour::sole();
     expect($ligne->pages_lues)->toBe(2)->and($ligne->recherches)->toBe(1);
     expect(fn () => ActiviteJour::compter('autre'))->toThrow(InvalidArgumentException::class);
+});
+
+// --- A11 : pages les plus partagées ---
+
+it('classe les pages les plus partagées par visites et ignore les liens masqués et les collections (A11)', function () {
+    $populaire = Adresse::factory()->create(['bibliotheque_id' => $this->locale->id]);
+    $discrete = Adresse::factory()->create(['bibliotheque_id' => $this->locale->id]);
+    $masquee = Adresse::factory()->create(['bibliotheque_id' => $this->locale->id]);
+    Adresse::factory()->create(['bibliotheque_id' => $this->locale->id]); // jamais partagée
+
+    LienCourt::factory()->create(['adresse_id' => $populaire->id, 'visites' => 40]);
+    LienCourt::factory()->create(['adresse_id' => $populaire->id, 'visites' => 2]);
+    LienCourt::factory()->create(['adresse_id' => $discrete->id, 'visites' => 5]);
+    LienCourt::factory()->create(['adresse_id' => $masquee->id, 'visites' => 900, 'masque_le' => now()]);
+    LienCourt::factory()->versCollection()->create(['visites' => 700]);
+
+    livewire(PagesPartageesTable::class)
+        ->assertCanSeeTableRecords([$populaire, $discrete], inOrder: true)
+        ->assertCanNotSeeTableRecords([$masquee])
+        ->assertCountTableRecords(2);
+
+    expect(Filament::getCurrentPanel()->getWidgets())->toContain(PagesPartageesTable::class);
 });
