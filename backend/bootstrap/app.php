@@ -18,7 +18,6 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
-        channels: __DIR__.'/../routes/channels.php',
         health: '/up',
         // Porte application : routes/app.php, servie sous /api/v1/app (appelée par Angular).
         then: function (): void {
@@ -26,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->prefix('api/v1/app')
                 ->group(base_path('routes/app.php'));
         },
+    )
+    // Route d'autorisation des channels privés : /api/broadcasting/auth, protégée par jeton Sanctum.
+    ->withBroadcasting(
+        __DIR__.'/../routes/channels.php',
+        ['prefix' => 'api', 'middleware' => ['api', 'auth:sanctum']],
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Le contrat impose des jetons d'API Sanctum (createToken, en-tête Authorization: Bearer),
